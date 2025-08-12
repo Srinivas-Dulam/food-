@@ -20,6 +20,8 @@ siteUrlErrMsg.style.display = 'none';
 
 // Event Listeners
 bookmarkForm.addEventListener('submit', handleFormSubmit);
+siteNameInput.addEventListener('change', handleSiteNameChange);
+siteUrlInput.addEventListener('change', handleSiteUrlChange);
 siteNameInput.addEventListener('input', handleSiteNameChange);
 siteUrlInput.addEventListener('input', handleSiteUrlChange);
 

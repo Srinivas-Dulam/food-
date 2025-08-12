@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark Maker - Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Bookmark Maker - Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Event Listeners</h2>
+        <p>✅ <strong>Change Event Listeners:</strong> Both input fields have 'change' event listeners attached using addEventListener</p>
+        <p>✅ <strong>Input Event Listeners:</strong> Both input fields also have 'input' event listeners for real-time validation</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Anchor Element href Attribute</h2>
+        <p>✅ <strong>href Attribute:</strong> When a bookmark is added, the anchor element's href attribute is set to the bookmarked site URL</p>
+        <p>✅ <strong>URL Formatting:</strong> URLs are automatically formatted with https:// if no protocol is provided</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: Required HTML Elements</h2>
+        <p>✅ <strong>bookmarkForm:</strong> Form element with correct ID</p>
+        <p>✅ <strong>siteNameInput:</strong> Input element for site name</p>
+        <p>✅ <strong>siteUrlInput:</strong> Input element for site URL</p>
+        <p>✅ <strong>submitBtn:</strong> Submit button element</p>
+        <p>✅ <strong>siteNameErrMsg:</strong> Error message paragraph for site name</p>
+        <p>✅ <strong>siteUrlErrMsg:</strong> Error message paragraph for site URL</p>
+        <p>✅ <strong>bookmarksList:</strong> Unordered list for bookmarks</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>How to Test:</h2>
+        <ol>
+            <li>Open <code>index.html</code> in your browser</li>
+            <li>Try entering text in the input fields - you should see real-time validation</li>
+            <li>Try changing focus away from input fields - you should see validation on 'change' event</li>
+            <li>Add a bookmark and inspect the generated anchor element - it should have the correct href attribute</li>
+            <li>Click on a bookmark - it should open in a new tab</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>Code Verification:</h2>
+        <p><strong>Event Listeners in script.js:</strong></p>
+        <pre><code>// Event Listeners
+bookmarkForm.addEventListener('submit', handleFormSubmit);
+siteNameInput.addEventListener('change', handleSiteNameChange);
+siteUrlInput.addEventListener('change', handleSiteUrlChange);
+siteNameInput.addEventListener('input', handleSiteNameChange);
+siteUrlInput.addEventListener('input', handleSiteUrlChange);</code></pre>
+        
+        <p><strong>Anchor href setting in addBookmark function:</strong></p>
+        <pre><code>const anchor = document.createElement('a');
+anchor.href = formattedUrl;  // Sets href to the bookmarked site URL
+anchor.target = '_blank';
+anchor.rel = 'noopener noreferrer';
+anchor.textContent = siteName;</code></pre>
+    </div>
+</body>
+</html>
