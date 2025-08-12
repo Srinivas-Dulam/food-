@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark Maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <div class="tab active">Description</div>
+        <div class="tab">Discuss</div>
+    </div>
+    
+    <!-- Assignment Prompt -->
+    <div class="assignment-prompt">
+        <p>In this assignment, let's build a Bookmark Maker by applying the concepts we learned till now.</p>
+    </div>
+    
+    <!-- User Greeting Section -->
+    <div class="greeting-section">
+        <h1>Hello</h1>
+        <h2>Jane Doe</h2>
+    </div>
+    
+    <!-- Bookmark Form Section -->
+    <div class="form-container">
+        <h3>Bookmark Your Favorite Sites</h3>
+        
+        <form id="bookmarkForm">
+            <div class="input-group">
+                <label for="siteNameInput">SITE NAME</label>
+                <input 
+                    type="text" 
+                    id="siteNameInput" 
+                    placeholder="Enter site name"
+                    required
+                >
+                <p id="siteNameErrMsg" class="error-message">Required*</p>
+            </div>
+            
+            <div class="input-group">
+                <label for="siteUrlInput">SITE URL</label>
+                <input 
+                    type="url" 
+                    id="siteUrlInput" 
+                    placeholder="Enter site URL"
+                    required
+                >
+                <p id="siteUrlErrMsg" class="error-message">Required*</p>
+            </div>
+            
+            <button type="submit" id="submitBtn">Submit</button>
+        </form>
+    </div>
+    
+    <!-- Bookmarks List -->
+    <div class="bookmarks-section">
+        <h3>Your Bookmarks</h3>
+        <ul id="bookmarksList">
+            <!-- Bookmarks will be added here dynamically -->
+        </ul>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
