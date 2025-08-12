@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Maker</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #323f4b;
+            padding: 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #2d3a8c;
+            color: #ffffff;
+            padding: 2rem 1.5rem;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+            max-width: 480px;
+        }
+        .header .name {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        /* Title */
+        .section-title {
+            margin: 2rem 0 1rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #21396c;
+        }
+
+        /* Form */
+        .bookmark-form {
+            background-color: #ffffff;
+            border: 1px solid #e4e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            max-width: 480px;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            color: #7b8794;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #cbd2d9;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            color: #323f4b;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #2d3a8c;
+        }
+
+        .error-message {
+            font-size: 0.75rem;
+            color: #dc3545;
+            margin-top: 0.25rem;
+        }
+
+        #submitBtn {
+            padding: 0.5rem 1.5rem;
+            background-color: #2d3a8c;
+            color: #ffffff;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        #submitBtn:hover {
+            background-color: #21396c;
+        }
+
+        /* Bookmarks list */
+        .bookmarks-list {
+            list-style: none;
+            margin-top: 2rem;
+            max-width: 480px;
+        }
+        .bookmarks-list li {
+            background-color: #ffffff;
+            border: 1px solid #e4e7eb;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .bookmarks-list a {
+            color: #2d3a8c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .bookmarks-list a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Greeting Header -->
+    <div class="header">
+        Hello<br />
+        <span class="name">Jane Doe</span>
+    </div>
+
+    <h2 class="section-title">Bookmark Your Favorite Sites</h2>
+
+    <!-- Bookmark Form -->
+    <form id="bookmarkForm" class="bookmark-form" autocomplete="off">
+        <div class="form-group">
+            <label for="siteNameInput">SITE NAME</label>
+            <input type="text" id="siteNameInput" placeholder="Enter site name" />
+            <p id="siteNameErrMsg" class="error-message"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="siteUrlInput">SITE URL</label>
+            <input type="text" id="siteUrlInput" placeholder="Enter site URL" />
+            <p id="siteUrlErrMsg" class="error-message"></p>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit</button>
+    </form>
+
+    <!-- Bookmarks List -->
+    <ul id="bookmarksList" class="bookmarks-list"></ul>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookmarkForm = document.getElementById('bookmarkForm');
+            const siteNameInput = document.getElementById('siteNameInput');
+            const siteUrlInput = document.getElementById('siteUrlInput');
+            const siteNameErrMsg = document.getElementById('siteNameErrMsg');
+            const siteUrlErrMsg = document.getElementById('siteUrlErrMsg');
+            const bookmarksList = document.getElementById('bookmarksList');
+
+            // Helper: validate inputs and show errors if needed
+            function validateInputs() {
+                let isValid = true;
+                if (siteNameInput.value.trim() === '') {
+                    siteNameErrMsg.textContent = 'Required*';
+                    isValid = false;
+                }
+                if (siteUrlInput.value.trim() === '') {
+                    siteUrlErrMsg.textContent = 'Required*';
+                    isValid = false;
+                }
+                return isValid;
+            }
+
+            // Clear error messages on input change
+            siteNameInput.addEventListener('input', () => {
+                if (siteNameInput.value.trim() !== '') {
+                    siteNameErrMsg.textContent = '';
+                }
+            });
+            siteUrlInput.addEventListener('input', () => {
+                if (siteUrlInput.value.trim() !== '') {
+                    siteUrlErrMsg.textContent = '';
+                }
+            });
+
+            // Handle form submission
+            bookmarkForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (!validateInputs()) return;
+
+                const siteName = siteNameInput.value.trim();
+                let siteUrl = siteUrlInput.value.trim();
+
+                // Prepend https:// if the user omitted protocol
+                if (!/^https?:\/\//i.test(siteUrl)) {
+                    siteUrl = `https://${siteUrl}`;
+                }
+
+                // Create list item structure
+                const liEl = document.createElement('li');
+                const anchorEl = document.createElement('a');
+                anchorEl.href = siteUrl;
+                anchorEl.textContent = siteName;
+                anchorEl.target = '_blank'; // open in new tab
+                liEl.appendChild(anchorEl);
+                bookmarksList.appendChild(liEl);
+
+                // Reset form
+                bookmarkForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
